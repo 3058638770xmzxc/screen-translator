@@ -1,0 +1,83 @@
+{
+  "name": "screen-translator",
+  "version": "1.0.0",
+  "description": "A lightweight screen translation tool with OCR recognition and real-time translation",
+  "main": "src/main/main.js",
+  "scripts": {
+    "dev": "set ELECTRON_IS_DEV=1 && concurrently \"npm run dev:react\" \"wait-on http://localhost:3000 && electron .\"",
+    "dev:react": "react-scripts start",
+    "build": "react-scripts build",
+    "build:electron": "electron-builder",
+    "start": "electron .",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "keywords": [
+    "translate",
+    "ocr",
+    "screen",
+    "translation",
+    "electron",
+    "tesseract",
+    "desktop-app"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/3058638770xmzxc/screen-translator.git"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "electron-store": "^8.1.0",
+    "axios": "^1.3.4",
+    "crypto-js": "^4.1.1",
+    "tesseract.js": "^4.1.1",
+    "franc": "^6.1.0"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "react-scripts": "5.0.1",
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.screentranslator.app",
+    "productName": "屏幕翻译",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "build/**/*",
+      "src/main/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
+

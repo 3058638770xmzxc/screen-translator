@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>后台翻译处理</title>
+  <style>
+    body {
+      display: none; /* 隐藏窗口内容 */
+    }
+  </style>
+</head>
+<body>
+  <!-- 后台窗口：仅用于处理翻译逻辑，不显示UI -->
+  <script>
+    const { ipcRenderer } = require('electron');
+    
+    // 监听翻译请求
+    ipcRenderer.on('trigger-translate-background', async (event, region) => {
+      console.log('后台窗口收到翻译请求:', region);
+      
+      // 由于没有React环境，翻译逻辑需要在主进程中处理
+      // 这里只做转发，实际翻译在主进程的IPC处理中完成
+      // 主进程会直接调用翻译服务
+    });
+    
+    console.log('后台窗口已加载（简化版）');
+  </script>
+</body>
+</html>
+

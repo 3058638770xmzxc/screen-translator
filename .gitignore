@@ -16,6 +16,15 @@ debug-images/
 *.log
 tesseract-cache/
 
+# Token and sensitive files
+*Token*.bat
+*推送*.bat
+*推送*.md
+*Token*.md
+*网络问题*.md
+*上传到*.txt
+*验证推送*.bat
+
 # Environment variables
 .env
 .env.local

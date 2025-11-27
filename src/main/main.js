@@ -52,11 +52,11 @@ function createBackgroundWindow() {
     });
   } else {
     // 开发模式：尝试连接React开发服务器，快速失败
-    const isDev = process.env.NODE_ENV === 'development' || 
-                  !process.env.NODE_ENV || 
-                  process.env.ELECTRON_IS_DEV === '1';
-    
-    if (isDev) {
+  const isDev = process.env.NODE_ENV === 'development' || 
+                !process.env.NODE_ENV || 
+                process.env.ELECTRON_IS_DEV === '1';
+  
+  if (isDev) {
       // 快速尝试连接，如果失败立即使用备用方案
       const testUrl = 'http://localhost:3000';
       const http = require('http');
@@ -82,10 +82,10 @@ function createBackgroundWindow() {
       });
       
       req.setTimeout(500); // 500ms超时
-    } else {
+  } else {
       // 生产模式但没有打包文件，使用简单HTML
       mainWindow.loadFile(backgroundHtmlPath);
-    }
+  }
   }
 
   mainWindow.on('closed', () => {

@@ -244,10 +244,10 @@ async function handleBackgroundTranslate(region = null) {
     // 显示错误通知
     if (window.Notification && Notification.permission === 'granted') {
       try {
-        new Notification('翻译失败', {
-          body: errorMessage,
-          icon: null
-        });
+      new Notification('翻译失败', {
+        body: errorMessage,
+        icon: null
+      });
       } catch (e) {
         // 忽略通知错误
       }
